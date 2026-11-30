@@ -1100,8 +1100,6 @@ let username = null
  *
  *
  *
- *
- *
  */
 ```
 
@@ -1110,8 +1108,6 @@ let username = null
 ```js {monaco-run} {autorun: false}
 const user = { name: 'Temi' }
 /*
- *
- *
  *
  *
  *
@@ -1134,10 +1130,6 @@ const score = 75
 /*
  *
  *
- *
- *
- *
- *
  */
 ```
 
@@ -1147,10 +1139,6 @@ const score = 75
 const score = 75
 /*
  * const grade = ?
- *
- *
- *
- *
  *
  */
 console.log(grade)
@@ -1189,8 +1177,6 @@ name: Exercises — Loops Q14 & Q15
  *
  *
  *
- *
- *
  */
 ```
 
@@ -1198,8 +1184,6 @@ name: Exercises — Loops Q14 & Q15
 
 ```js {monaco-run} {autorun: false}
 /*
- *
- *
  *
  *
  */
@@ -1252,6 +1236,9 @@ hideInToc: true
 name: Exercises — Functions Q18 & Q19
 ---
 
+<div class="grid grid-cols-2 gap-4">
+<div>
+
 # Exercises: Functions
 
 **Q18.** Write a **function declaration** `calculateArea(width, height)` that returns the area of a rectangle. Call it with values of your choice:
@@ -1266,6 +1253,9 @@ name: Exercises — Functions Q18 & Q19
  *
  */
 ```
+
+</div>
+<div>
 
 **Q19.** Rewrite Q18 as a **function expression** and as an **arrow function** (one-liner):
 
@@ -1283,10 +1273,16 @@ const calculateAreaExpr = function (width, height) {
 const calculateAreaArrow =
 ```
 
+</div>
+</div>
+
 ---
 hideInToc: true
 name: Exercises — Functions Q20 & Q21
 ---
+
+<div class="grid grid-cols-2 gap-4">
+<div>
 
 **Q20.** Write a function `gradeStudent(score)` that returns the grade letter (A/B/C/F). Then call it inside a loop for these scores and print each result:
 
@@ -1296,16 +1292,17 @@ function gradeStudent(score) {
    * reuse your logic from Q11
    *
    *
-   *
    */
 }
 
 const scores = [95, 72, 55, 43, 88]
 /*
  * loop and log each grade
- *
  */
 ```
+
+</div>
+<div>
 
 **Q21.** Write an arrow function `isEven(number)` that returns `true` if the number is even, `false` otherwise:
 
@@ -1315,12 +1312,13 @@ const scores = [95, 72, 55, 43, 88]
  *
  *
  *
- *
- *
  */
 console.log(isEven(4))  // true
 console.log(isEven(7))  // false
 ```
+
+</div>
+</div>
 
 ---
 hideInToc: true
@@ -1409,15 +1407,25 @@ name: LeetCode Problem 1 — FizzBuzz
 # Problem 1 — FizzBuzz <span text-green text-sm>Easy</span>
 
 Write a function `fizzBuzz(n)` that returns a string based on these rules:
+
+<div class="grid grid-cols-2 gap-4">
+<div>
+
 - Divisible by **both** 3 and 5 → `"FizzBuzz"`
 - Divisible by **3 only** → `"Fizz"`
+
+</div>
+<div>
+
 - Divisible by **5 only** → `"Buzz"`
 - Otherwise → the number as a **string**
+
+</div>
+</div>
 
 ```js {monaco-run} {autorun: false}
 function fizzBuzz(n) {
   /*
-   *
    *
    *
    *
