@@ -182,7 +182,7 @@ element.onclick = function (event) {
 }
 ```
 
-```html
+```html {monaco-run} {autorun: false}
 <button id="button">Alt+Shift+Click on me!</button>
 <script>
   button.onclick = function (event) {
@@ -203,17 +203,13 @@ Coordinates: clientX/clientY, pageX/pageY
 
 <div grid="~ cols-2" gap='10'>
 
-```html
+```html {monaco-run} {autorun: false}
 <input
   class="input"
   onmousemove="this.value=event.clientX+':'+event.clientY"
   value="Mouse over me"
 />
 ```
-
-<div>
-<input class="input" onmousemove="this.value=event.clientX+':'+event.clientY" value="Mouse over me">
-</div>
 
 </div>
 
@@ -344,4 +340,3 @@ window.addEventListener('scroll', function () {
 The scroll event works both on the window and on scrollable elements.
 
 <Scroll />
-
