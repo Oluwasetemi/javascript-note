@@ -8,7 +8,9 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 2000,
     sourcemap: false, // Disable source maps to save memory and build time
-    minify: 'esbuild', // Use esbuild for faster minification
+    // Vite 8 no longer bundles esbuild. Workers still call transformWithEsbuild
+    // when minify is esbuild or target is not esnext, so esbuild stays a direct dep.
+    minify: 'esbuild',
     target: ['chrome90', 'firefox90', 'safari14'],
     rollupOptions: {
       output: {
