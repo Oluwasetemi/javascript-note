@@ -1,4 +1,6 @@
-import MarkdownItMagicLink from 'markdown-it-magic-link'
+import MarkdownItMagicLink, {
+  type MarkdownItMagicLinkOptions,
+} from 'markdown-it-magic-link'
 import { defineConfig } from 'vite'
 import '@slidev/cli'
 
@@ -29,7 +31,13 @@ export default defineConfig({
   slidev: {
     markdown: {
       markdownSetup(md) {
-        md.use(MarkdownItMagicLink, {
+        // markdown-it-magic-link is typed against markdown-it. Slidev's parser
+        // is markdown-exit, which is API-compatible at runtime but not assignable.
+        const magicLink = MarkdownItMagicLink as unknown as (
+          markdown: typeof md,
+          options?: MarkdownItMagicLinkOptions,
+        ) => void
+        md.use(magicLink, {
           linksMap: {
             Nodejs: {
               link: 'https://nodejs.org',
@@ -165,13 +173,18 @@ export default defineConfig({
         // mdc_inline_props (from @comark/markdown-it with mdc:true) also claims {…} syntax
         // and runs after "entity" — before magic-link's "before text" position. Move
         // magic-link before "entity" so it wins the {ESLint} / {Prettier} token race.
-        const rules = md.inline.ruler.__rules__
+        // Ruler has no public reorder API; __rules__/__cache__ are the markdown-it fields.
+        const ruler = md.inline.ruler as unknown as {
+          __rules__: { name: string }[]
+          __cache__: unknown
+        }
+        const rules = ruler.__rules__
         const magicIdx = rules.findIndex((r) => r.name === 'magic-link')
         const entityIdx = rules.findIndex((r) => r.name === 'entity')
         if (magicIdx !== -1 && entityIdx !== -1 && magicIdx > entityIdx) {
           const [rule] = rules.splice(magicIdx, 1)
           rules.splice(entityIdx, 0, rule)
-          md.inline.ruler.__cache__ = null
+          ruler.__cache__ = null
         }
       },
     },
