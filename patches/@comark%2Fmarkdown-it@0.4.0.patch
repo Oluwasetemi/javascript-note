@@ -1,0 +1,13 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 53afc43dc844385e85d059e5390ba59c6f9351b7..c80ce76baa2634b1d068dfa53b4318c9e8c8cbd9 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -721,6 +721,8 @@ function wrapRenderInline(renderInline) {
+             break;
+           }
+         }
++        if (!prev)
++          return;
+         if (!prev.tag && prev.type === "text") {
+           const TokenCtor = token.constructor;
+           prev = new TokenCtor("mdc_inline_span", "span", 1);
