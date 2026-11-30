@@ -8,9 +8,9 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 2000,
     sourcemap: false, // Disable source maps to save memory and build time
-    // Vite 8 no longer bundles esbuild. Workers still call transformWithEsbuild
-    // when minify is esbuild or target is not esnext, so esbuild stays a direct dep.
-    minify: 'esbuild',
+    // Vite 8 defaults to Rolldown's Oxc minifier. 'esbuild' is a deprecated
+    // fallback that pulls transformWithEsbuild and requires a separate esbuild install.
+    minify: 'oxc',
     target: ['chrome90', 'firefox90', 'safari14'],
     rollupOptions: {
       output: {

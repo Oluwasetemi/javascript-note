@@ -28,7 +28,6 @@
     "@slidev/types": "53.2.1",
     "@vue/compiler-sfc": "^3.5.46",
     "cross-env": "^10.1.0",
-    "esbuild": "^0.28.0",
     "markdown-it-magic-link": "^0.1.4",
     "nodemon": "^3.1.14",
     "playwright-chromium": "^1.65.1",
